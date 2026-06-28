@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopWave — Modern Store</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#" onclick="showPage('home')">Shop<span>Wave</span></a>
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search products…" oninput="handleSearch(this.value)">
+      </div>
+      <div class="nav-actions">
+        <button class="btn-icon" onclick="showPage('home')" title="Home">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </button>
+        <button class="btn-icon cart-btn" onclick="toggleCart()" title="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <div id="authArea"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGES -->
+  <main id="app">
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="hero-eyebrow">New arrivals every week</p>
+          <h1>Discover products<br><em>worth keeping</em></h1>
+          <p class="hero-sub">Curated essentials for your home, work, and life.</p>
+          <button class="btn-primary" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-badge">⚡ Flash Deal</div>
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" alt="Featured">
+            <p>Headphones from <strong>$79</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="products-section" class="products-section">
+        <div class="section-header">
+          <h2>All Products</h2>
+          <div class="filters">
+            <div id="categoryFilters" class="category-filters"></div>
+            <select id="sortSelect" onchange="handleSort(this.value)">
+              <option value="">Sort by</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </div>
+
+    <!-- PRODUCT DETAIL PAGE -->
+    <div id="page-product" class="page">
+      <div id="productDetail"></div>
+    </div>
+
+    <!-- ORDERS PAGE -->
+    <div id="page-orders" class="page">
+      <div class="orders-container">
+        <h2>My Orders</h2>
+        <div id="ordersList"></div>
+      </div>
+    </div>
+
+    <!-- AUTH PAGE -->
+    <div id="page-auth" class="page">
+      <div class="auth-container">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab" onclick="switchTab('register')">Create Account</button>
+        </div>
+        <div id="authForm"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- CART SIDEBAR -->
+  <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+  <aside id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="toggleCart()" class="close-btn">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn-primary full-width" onclick="startCheckout()">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkoutModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Complete Your Order</h3>
+        <button onclick="closeCheckout()" class="close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Full Shipping Address</label>
+        <textarea id="shippingAddress" rows="3" placeholder="123 Main St, City, State, ZIP, Country"></textarea>
+        <div id="checkoutSummary" class="checkout-summary"></div>
+        <p id="checkoutError" class="error-msg" style="display:none"></p>
+        <button class="btn-primary full-width" onclick="placeOrder()">Place Order — <span id="checkoutTotal"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
